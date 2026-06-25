@@ -16,7 +16,7 @@ signal died
 
 const Px := preload("res://PixelArt.gd")
 
-const CELL := 3.0
+const CELL := 1.5
 const EAT_TIME := 0.34
 const DIGEST_TIME := 7.0
 const FOOD_PER_LEVEL := 10
@@ -38,7 +38,7 @@ const BEAK_BOT := Color(0.82, 0.60, 0.28)
 enum { S_NORMAL, S_LEVEL, S_DEAD }
 
 var bounds := Rect2()
-var radius := 15.0
+var radius := 11.0
 var score := 0
 var level := 1
 var food_in_level := 0
@@ -147,6 +147,8 @@ func _process_normal(delta: float) -> void:
 	_vel = _vel.lerp(Vector2.ZERO, clamp(delta * DRAG, 0.0, 1.0))
 	position += _vel * delta
 
+	_resolve_solids()
+
 	if bounds.size != Vector2.ZERO:
 		position.x = clamp(position.x, bounds.position.x + radius, bounds.position.x + bounds.size.x - radius)
 		position.y = clamp(position.y, bounds.position.y + radius, bounds.position.y + bounds.size.y - radius)
@@ -173,6 +175,29 @@ func _process_normal(delta: float) -> void:
 		if _blink_cd <= 0.0:
 			_blinking = true
 			_blink_p = 0.0
+
+
+# Push the player back out of any solid cell body it has entered, and kill the
+# velocity heading into it, so cells feel like impassable obstacles.
+func _resolve_solids() -> void:
+	for n in get_tree().get_nodes_in_group("solid"):
+		var cell := n as Node2D
+		if not is_instance_valid(cell) or not cell.has_method("solid_radius"):
+			continue
+		var to := position - cell.global_position
+		var d := to.length()
+		if d < 0.001:
+			continue
+		var surf: float = cell.solid_radius(to.angle()) + radius
+		if d < surf:
+			var nrm := to / d
+			position = cell.global_position + nrm * surf
+			var into := _vel.dot(-nrm)
+			if into > 0.0:
+				_vel += nrm * into
+			# Bump it: the cell jiggles and floats off the way we pushed.
+			if cell.has_method("shove"):
+				cell.shove(-nrm, clampf(_vel.length(), 0.0, 260.0) + 30.0)
 
 
 func _process_level(delta: float) -> void:

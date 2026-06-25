@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sky-sky-sky — concept scene</title>
+<style>
+  :root {
+    /* Palette lifted straight from the game scripts */
+    --water-deep:   #04141d;
+    --water-mid:    #0a2f40;
+    --water-glow:   #12506b;
+
+    --creature:     #66d9e0;   /* Player NEUTRAL (0.40,0.85,0.88) */
+    --creature-hot: #8ef0f5;
+    --beak-top:     #f7cc59;
+    --beak-bot:     #d19947;
+    --eye-white:    #f5ffff;
+    --eye-dark:     #0d1a33;
+
+    --pred-body:    #732e4d;   /* Predator BODY_COL */
+    --pred-hot:     #f27373;
+    --pred-horn:    #e6dbcc;
+    --pred-eye:     #ffd933;
+    --pred-spot:    #33101f;
+
+    --memb:         #6beb66;   /* Plant MEMBRANE (0.42,0.92,0.40) */
+    --cyto-base:    #266345;
+    --cyto-light:   #4da36e;
+    --nuc-fill:     #1a4f38;
+    --nuc-ring:     #57cc6b;
+    --nucleolus:    #0d2b21;
+    --mito:         #a8de75;
+    --mito-crista:  #4d8038;
+    --flower:       #b6e85a;
+    --flower-core:  #e9ffb0;
+  }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #02080c;
+    overflow: hidden;
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+
+  svg {
+    width: min(100vw, 177.7vh);   /* keep 16:10 */
+    height: min(62.5vw, 100vh);
+    display: block;
+  }
+
+  /* gentle, drifting life */
+  @keyframes bob       { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes bob-slow  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
+  @keyframes sway      { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+  @keyframes breathe   { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  @keyframes pulse     { 0%,100% { opacity: .55; } 50% { opacity: .95; } }
+  @keyframes pulse2    { 0%,100% { opacity: .12; } 50% { opacity: .30; } }
+  @keyframes wag       { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  @keyframes rise      { 0%   { transform: translateY(0);    opacity: 0; }
+                         15%  { opacity: .9; }
+                         100% { transform: translateY(-160px); opacity: 0; } }
+  @keyframes beam      { 0%,100% { opacity: .14; } 50% { opacity: .30; } }
+
+  .bob       { animation: bob 6s ease-in-out infinite; }
+  .bob-slow  { animation: bob-slow 9s ease-in-out infinite; }
+  .sway      { animation: sway 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .breathe   { animation: breathe 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .pulse     { animation: pulse 3.6s ease-in-out infinite; }
+  .pulse2    { animation: pulse2 5s ease-in-out infinite; }
+  .wag       { animation: wag 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+  .beam      { animation: beam 11s ease-in-out infinite; }
+
+  .caption {
+    position: absolute;
+    left: 28px; bottom: 22px;
+    color: #bfeef2;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    font-size: 12px;
+    opacity: .65;
+    text-shadow: 0 0 18px rgba(102,217,224,.5);
+  }
+  .caption b { color: #eaffff; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- ===================== Gradients ===================== -->
+    <radialGradient id="water" cx="42%" cy="38%" r="85%">
+      <stop offset="0%"  stop-color="var(--water-glow)"/>
+      <stop offset="45%" stop-color="var(--water-mid)"/>
+      <stop offset="100%" stop-color="var(--water-deep)"/>
+    </radialGradient>
+
+    <radialGradient id="creatureBody" cx="40%" cy="35%" r="70%">
+      <stop offset="0%"  stop-color="var(--creature-hot)"/>
+      <stop offset="60%" stop-color="var(--creature)"/>
+      <stop offset="100%" stop-color="#2f7f8a"/>
+    </radialGradient>
+
+    <radialGradient id="cyto" cx="42%" cy="40%" r="65%">
+      <stop offset="0%"  stop-color="var(--cyto-light)"/>
+      <stop offset="70%" stop-color="var(--cyto-base)"/>
+      <stop offset="100%" stop-color="#12331f"/>
+    </radialGradient>
+
+    <radialGradient id="nucleus" cx="42%" cy="40%" r="60%">
+      <stop offset="0%"  stop-color="#235c40"/>
+      <stop offset="100%" stop-color="var(--nuc-fill)"/>
+    </radialGradient>
+
+    <radialGradient id="predBody" cx="40%" cy="35%" r="70%">
+      <stop offset="0%"  stop-color="#9c3a5c"/>
+      <stop offset="70%" stop-color="var(--pred-body)"/>
+      <stop offset="100%" stop-color="#3c1628"/>
+    </radialGradient>
+
+    <radialGradient id="moteG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#bff6fa" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#bff6fa" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#bff6fa" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- ===================== Filters ===================== -->
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="glowS" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glowM" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glowL" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+
+    <!-- ===================== Reusable: plant cell ===================== -->
+    <!-- A whole alien plant-cell: irregular membrane, cytoplasm, nucleus,
+         mitochondria, dendrite tails with edible flowers. Drawn around (0,0). -->
+    <g id="plantCell">
+      <!-- bioluminescent halo -->
+      <circle r="250" fill="var(--memb)" opacity=".10" filter="url(#glowL)" class="pulse2"/>
+
+      <!-- dendrite tails (drawn first so the membrane sits over their roots) -->
+      <g stroke="var(--memb)" stroke-linecap="round" fill="none" opacity=".9">
+        <path d="M -150 70 C -250 120 -300 220 -355 250" stroke-width="11"/>
+        <path d="M -150 70 C -250 120 -300 220 -355 250" stroke-width="4" stroke="#cffccb"/>
+        <path d="M 120 150 C 175 250 175 330 215 405" stroke-width="13"/>
+        <path d="M 120 150 C 175 250 175 330 215 405" stroke-width="5" stroke="#cffccb"/>
+        <path d="M 175 -95 C 270 -150 330 -150 405 -180" stroke-width="9"/>
+      </g>
+
+      <!-- irregular membrane body -->
+      <path d="
+        M 0 -185
+        C 80 -190 140 -150 170 -90
+        C 205 -25 195 45 175 100
+        C 150 165 95 200 20 198
+        C -55 196 -125 165 -165 105
+        C -200 50 -200 -30 -170 -95
+        C -140 -155 -80 -180 0 -185 Z"
+        fill="url(#cyto)" stroke="var(--memb)" stroke-width="9"/>
+      <!-- chunky bright membrane speckle -->
+      <path d="
+        M 0 -185
+        C 80 -190 140 -150 170 -90
+        C 205 -25 195 45 175 100
+        C 150 165 95 200 20 198
+        C -55 196 -125 165 -165 105
+        C -200 50 -200 -30 -170 -95
+        C -140 -155 -80 -180 0 -185 Z"
+        fill="none" stroke="#a6ff8c" stroke-width="3" stroke-dasharray="3 9" opacity=".85"/>
+
+      <!-- nucleus -->
+      <g class="breathe">
+        <circle cx="-25" cy="-15" r="62" fill="url(#nucleus)" stroke="var(--nuc-ring)" stroke-width="7"/>
+        <circle cx="-12" cy="-2" r="22" fill="var(--nucleolus)"/>
+        <circle cx="-45" cy="-35" r="5" fill="var(--nucleolus)"/>
+        <circle cx="-50" cy="5"  r="4" fill="var(--nucleolus)"/>
+        <circle cx="-8" cy="-42" r="4" fill="var(--nucleolus)"/>
+      </g>
+
+      <!-- mitochondria (double membrane + cristae) -->
+      <g>
+        <g transform="translate(80 70) rotate(35)">
+          <ellipse rx="44" ry="22" fill="var(--mito)" stroke="var(--cyto-base)" stroke-width="6"/>
+          <path d="M -36 0 Q -20 -12 -4 0 Q 12 12 28 0" fill="none" stroke="var(--mito-crista)" stroke-width="5"/>
+        </g>
+        <g transform="translate(-95 75) rotate(-25)">
+          <ellipse rx="38" ry="19" fill="var(--mito)" stroke="var(--cyto-base)" stroke-width="6"/>
+          <path d="M -30 0 Q -16 -10 -2 0 Q 12 10 26 0" fill="none" stroke="var(--mito-crista)" stroke-width="5"/>
+        </g>
+        <g transform="translate(95 -75) rotate(60)">
+          <ellipse rx="34" ry="17" fill="var(--mito)" stroke="var(--cyto-base)" stroke-width="5"/>
+          <path d="M -26 0 Q -13 -9 0 0 Q 13 9 24 0" fill="none" stroke="var(--mito-crista)" stroke-width="4"/>
+        </g>
+      </g>
+
+      <!-- edible flowers growing on the dendrite tips -->
+      <g class="sway"><use href="#flower" transform="translate(-355 250) scale(1.05)"/></g>
+      <g class="sway"><use href="#flower" transform="translate(215 405)"/></g>
+      <g class="sway"><use href="#flower" transform="translate(405 -180) scale(.85)"/></g>
+      <g class="sway"><use href="#flower" transform="translate(150 175) scale(.7)"/></g>
+    </g>
+
+    <!-- ===================== Reusable: flower ===================== -->
+    <g id="flower">
+      <circle r="34" fill="var(--flower)" opacity=".18" filter="url(#glowS)"/>
+      <g fill="var(--flower)" stroke="#d9ff8e" stroke-width="2">
+        <ellipse cx="0"   cy="-22" rx="9" ry="17"/>
+        <ellipse cx="21"  cy="-7"  rx="9" ry="17" transform="rotate(72 21 -7)"/>
+        <ellipse cx="13"  cy="18"  rx="9" ry="17" transform="rotate(144 13 18)"/>
+        <ellipse cx="-13" cy="18"  rx="9" ry="17" transform="rotate(216 -13 18)"/>
+        <ellipse cx="-21" cy="-7"  rx="9" ry="17" transform="rotate(288 -21 -7)"/>
+      </g>
+      <circle r="11" fill="var(--flower-core)"/>
+      <circle cx="-3" cy="-3" r="3" fill="#ffffff"/>
+    </g>
+
+    <!-- ===================== Reusable: predator ===================== -->
+    <!-- Horned ramming predator, facing +x. -->
+    <g id="predator">
+      <circle r="120" fill="#b3201f" opacity=".10" filter="url(#glowM)"/>
+
+      <!-- side legs -->
+      <g stroke="var(--pred-body)" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M -20 30 C -45 55 -55 80 -52 100"/>
+        <path d="M -20 -30 C -45 -55 -55 -80 -52 -100"/>
+        <path d="M -50 25 C -85 45 -100 70 -100 95"/>
+        <path d="M -50 -25 C -85 -45 -100 -70 -100 -95"/>
+      </g>
+
+      <!-- horns -->
+      <g fill="var(--pred-horn)">
+        <path d="M 50 -38 L 132 -70 L 120 -44 L 60 -22 Z"/>
+        <path d="M 50 38 L 132 70 L 120 44 L 60 22 Z"/>
+        <circle cx="132" cy="-70" r="8"/>
+        <circle cx="132" cy="70"  r="8"/>
+      </g>
+
+      <!-- bulky body -->
+      <ellipse rx="74" ry="64" fill="url(#predBody)" stroke="#3c1628" stroke-width="4"/>
+      <circle cx="-30" cy="0"  r="9" fill="var(--pred-spot)"/>
+      <circle cx="-30" cy="22" r="6" fill="var(--pred-spot)"/>
+      <circle cx="-12" cy="-30" r="5" fill="var(--pred-spot)"/>
+
+      <!-- angry eyes -->
+      <g>
+        <circle cx="34" cy="-20" r="9" fill="var(--pred-eye)"/>
+        <circle cx="34" cy="20"  r="9" fill="var(--pred-eye)"/>
+        <circle cx="40" cy="-20" r="4" fill="#330000"/>
+        <circle cx="40" cy="20"  r="4" fill="#330000"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- ============================================================ -->
+  <!-- SCENE                                                        -->
+  <!-- ============================================================ -->
+
+  <!-- water -->
+  <rect width="1600" height="1000" fill="url(#water)"/>
+  <rect width="1600" height="1000" fill="var(--water-deep)" opacity=".25"/>
+
+  <!-- shafts of light from the surface -->
+  <g class="beams">
+    <polygon class="beam" points="240,-50 360,-50 560,1050 320,1050" fill="url(#beamG)" filter="url(#soft)"/>
+    <polygon class="beam" points="700,-50 760,-50 880,1050 700,1050" fill="url(#beamG)" filter="url(#soft)" style="animation-delay:-4s"/>
+    <polygon class="beam" points="1120,-50 1260,-50 1380,1050 1180,1050" fill="url(#beamG)" filter="url(#soft)" style="animation-delay:-7s"/>
+  </g>
+
+  <!-- distant blurred plant cell (depth) -->
+  <g transform="translate(1330 250) scale(.62)" opacity=".5" filter="url(#soft)">
+    <g class="bob-slow"><use href="#plantCell"/></g>
+  </g>
+
+  <!-- floating drift motes (background) -->
+  <g fill="url(#moteG)">
+    <circle cx="180" cy="220" r="6"  class="pulse"/>
+    <circle cx="430" cy="140" r="4"  class="pulse" style="animation-delay:-2s"/>
+    <circle cx="980" cy="180" r="5"  class="pulse" style="animation-delay:-1s"/>
+    <circle cx="1240" cy="520" r="7" class="pulse" style="animation-delay:-3s"/>
+    <circle cx="660" cy="420" r="3"  class="pulse" style="animation-delay:-1.5s"/>
+    <circle cx="320" cy="640" r="5"  class="pulse" style="animation-delay:-2.5s"/>
+    <circle cx="1420" cy="700" r="4" class="pulse" style="animation-delay:-0.5s"/>
+    <circle cx="120" cy="780" r="6"  class="pulse" style="animation-delay:-3.5s"/>
+    <circle cx="780" cy="760" r="4"  class="pulse" style="animation-delay:-2.2s"/>
+  </g>
+
+  <!-- foreground plant cell (the buffet) -->
+  <g transform="translate(1180 640) scale(.92)">
+    <g class="bob-slow"><use href="#plantCell"/></g>
+  </g>
+
+  <!-- ===================== predators lurking ===================== -->
+  <!-- one close, angling down toward the player -->
+  <g transform="translate(960 320) rotate(150) scale(.9)">
+    <g class="bob"><use href="#predator"/></g>
+  </g>
+  <!-- one further off, smaller -->
+  <g transform="translate(1330 820) rotate(195) scale(.6)" opacity=".85">
+    <g class="bob" style="animation-delay:-3s"><use href="#predator"/></g>
+  </g>
+
+  <!-- ===================== the player: small glowing sea-creature ===================== -->
+  <!-- positioned lower-left, facing up-right toward the plants, away from a predator -->
+  <g transform="translate(540 600) rotate(-32)"><g class="bob">
+    <!-- soft bioluminescent glow (brightest layer) -->
+    <circle r="190" fill="var(--creature)" opacity=".10" filter="url(#glowL)" class="pulse2"/>
+    <circle r="120" fill="var(--creature-hot)" opacity=".16" filter="url(#glowM)" class="pulse"/>
+
+    <!-- tail trailing behind the body (-x), wagging -->
+    <g class="wag">
+      <path d="M -78 0 C -120 -8 -150 -22 -178 -40"
+            fill="none" stroke="var(--creature)" stroke-width="14"
+            stroke-linecap="round" opacity=".8"/>
+      <path d="M -78 0 C -120 8 -150 22 -178 40"
+            fill="none" stroke="var(--creature)" stroke-width="11"
+            stroke-linecap="round" opacity=".7"/>
+      <circle cx="-178" cy="-40" r="7" fill="var(--creature)" opacity=".8"/>
+      <circle cx="-178" cy="40"  r="6" fill="var(--creature)" opacity=".7"/>
+    </g>
+
+    <!-- bigger body sits slightly back, translucent -->
+    <g class="breathe">
+      <ellipse cx="-12" cy="0" rx="78" ry="66" fill="url(#creatureBody)" opacity=".6"/>
+      <ellipse cx="-12" cy="0" rx="46" ry="40" fill="var(--creature)" opacity=".35"/>
+      <!-- belly food the player has eaten -->
+      <rect x="-30" y="-12" width="13" height="13" rx="2" fill="var(--flower)" opacity=".9"/>
+      <rect x="-2"  y="8"   width="11" height="11" rx="2" fill="var(--pred-hot)" opacity=".85"/>
+      <rect x="-44" y="14"  width="10" height="10" rx="2" fill="var(--flower)" opacity=".8"/>
+    </g>
+
+    <!-- head leads at the front (+x), more opaque so the face reads -->
+    <g>
+      <circle cx="58" cy="0" r="46" fill="url(#creatureBody)"/>
+      <circle cx="44" cy="-14" r="13" fill="#ffffff" opacity=".35"/>
+
+      <!-- beak -->
+      <g>
+        <path d="M 96 -2 L 124 -12 L 124 -2 L 100 4 Z" fill="var(--beak-top)"/>
+        <path d="M 96 6  L 124 4   L 124 14 L 100 10 Z" fill="var(--beak-bot)"/>
+      </g>
+
+      <!-- two big eyes, looking the way it swims -->
+      <g>
+        <circle cx="64" cy="-26" r="20" fill="var(--eye-white)"/>
+        <circle cx="64" cy="26"  r="20" fill="var(--eye-white)"/>
+        <circle cx="72" cy="-28" r="10" fill="var(--eye-dark)"/>
+        <circle cx="72" cy="24"  r="10" fill="var(--eye-dark)"/>
+        <circle cx="68" cy="-31" r="3.5" fill="#ffffff"/>
+        <circle cx="68" cy="21"  r="3.5" fill="#ffffff"/>
+      </g>
+    </g>
+  </g></g>
+
+  <!-- rising motes in front (closest depth) -->
+  <g fill="url(#moteG)">
+    <circle cx="500" cy="900" r="5" style="animation: rise 9s linear infinite;"/>
+    <circle cx="640" cy="950" r="4" style="animation: rise 11s linear infinite -3s;"/>
+    <circle cx="1080" cy="940" r="6" style="animation: rise 10s linear infinite -5s;"/>
+    <circle cx="1300" cy="980" r="4" style="animation: rise 12s linear infinite -7s;"/>
+    <circle cx="260" cy="960" r="5" style="animation: rise 10.5s linear infinite -2s;"/>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1600" height="1000" fill="url(#water)" opacity="0"/>
+  <radialGradient id="vig" cx="50%" cy="48%" r="75%">
+    <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity=".55"/>
+  </radialGradient>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg>
+
+<div class="caption"><b>sky·sky·sky</b> &nbsp;—&nbsp; a small one, among the plant-cells and the horned things</div>
+</div>
+</body>
+</html>

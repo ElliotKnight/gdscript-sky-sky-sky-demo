@@ -29,8 +29,18 @@ func _ready() -> void:
 	add_to_group("creature")
 	z_index = 5
 	_t = randf() * 10.0
-	_color = Color.from_hsv(randf_range(0.0, 1.0), 0.6, 0.95)
-	_spot = Color.from_hsv(fmod(_color.h + 0.5, 1.0), 0.7, 0.9)
+	# Disciplined microcosm palette: mostly green/cyan critters, with the odd
+	# hot magenta one — no full rainbow, so they sit in the bioluminescent world.
+	var roll := randf()
+	var hue: float
+	if roll < 0.62:
+		hue = randf_range(0.30, 0.42)            # greens
+	elif roll < 0.85:
+		hue = randf_range(0.46, 0.53)            # cyans
+	else:
+		hue = randf_range(0.88, 0.96)            # hot magenta/red
+	_color = Color.from_hsv(hue, randf_range(0.55, 0.80), 1.0)
+	_spot = Color.from_hsv(fmod(hue + 0.5, 1.0), 0.7, 1.0)
 	_species = randi() % 3
 	match _species:
 		0: _arms = 5; _eyes = 2; _antennae = true
@@ -64,6 +74,9 @@ func _ready() -> void:
 	_motes.color_ramp = grad
 	add_child(_motes)
 
+	# Additive bloom so the critter glows against the dark deep.
+	add_child(Px.glow_sprite(radius * 1.9, Color(_color.r, _color.g, _color.b, 0.4), -2))
+
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -87,9 +100,27 @@ func _process(delta: float) -> void:
 		position.x = clamp(position.x, bounds.position.x + radius, bounds.position.x + bounds.size.x - radius)
 		position.y = clamp(position.y, bounds.position.y + radius, bounds.position.y + bounds.size.y - radius)
 
+	_avoid_solids()
+
 	if _vel.length() > 1.0:
 		_face = _face.lerp(_vel.normalized(), clamp(delta * 5.0, 0.0, 1.0)).normalized()
 	queue_redraw()
+
+
+# Keep out of the solid plant cells (nothing passes through them).
+func _avoid_solids() -> void:
+	for n in get_tree().get_nodes_in_group("solid"):
+		var cell := n as Node2D
+		if not is_instance_valid(cell) or not cell.has_method("solid_radius"):
+			continue
+		var to := global_position - cell.global_position
+		var dd := to.length()
+		if dd < 0.001:
+			continue
+		var surf: float = cell.solid_radius(to.angle()) + radius * scale.x
+		if dd < surf:
+			position = cell.global_position + to / dd * surf
+			_vel = _vel.bounce(to / dd)
 
 
 func food_color() -> Color:

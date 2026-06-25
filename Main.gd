@@ -6,7 +6,7 @@ extends Node2D
 
 const WORLD := Rect2(0, 0, 2400, 1600)
 const DAY_LENGTH := 80.0
-const PLANT_COUNT := 24
+const PLANT_COUNT := 12
 const PREY_COUNT := 14
 const PREDATOR_COUNT := 2
 
@@ -17,8 +17,11 @@ const PredatorScript := preload("res://Predator.gd")
 const MeatScript := preload("res://Meat.gd")
 const DeepBackgroundScript := preload("res://DeepBackground.gd")
 
-const DAY_TINT := Color(0.62, 0.85, 0.95)
-const NIGHT_TINT := Color(0.07, 0.11, 0.26)
+# Kept dim and moody at all hours so the scene stays a near-black field that the
+# bioluminescent glow blooms against (the "microcosm" art look), instead of a
+# bright blue daytime ocean. Day is a dusky teal; night a deep violet-black.
+const DAY_TINT := Color(0.40, 0.52, 0.58)
+const NIGHT_TINT := Color(0.05, 0.07, 0.15)
 
 var day_time := 0.18
 var player: Node2D
@@ -71,6 +74,7 @@ func _ready() -> void:
 	deep_bg = DeepBackgroundScript.new()
 	cam.add_child(deep_bg)
 	cam.add_child(_make_marine_snow())
+	cam.add_child(_make_glow_specks())
 
 	_setup_ui()
 
@@ -89,6 +93,21 @@ func _process(delta: float) -> void:
 
 	if _dead and Input.is_key_pressed(KEY_R):
 		get_tree().reload_current_scene()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		var key := event as InputEventKey
+		if key.keycode == KEY_F11 or (key.keycode == KEY_ENTER and key.alt_pressed):
+			_toggle_fullscreen()
+
+
+func _toggle_fullscreen() -> void:
+	var mode := DisplayServer.window_get_mode()
+	if mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 # --- level progression ----------------------------------------------------
@@ -143,10 +162,27 @@ func _random_point() -> Vector2:
 		randf_range(WORLD.position.y + 40, WORLD.position.y + WORLD.size.y - 40))
 
 
+# Cells like to grow in colonies (the art clusters them, with voids between).
+# Most of the time a new cell buds near an existing one; the rest seed fresh.
+func _plant_point() -> Vector2:
+	var cells := get_tree().get_nodes_in_group("solid")
+	if cells.size() > 0 and randf() < 0.6:
+		var anchor := cells[randi() % cells.size()] as Node2D
+		if is_instance_valid(anchor):
+			var off := Vector2.RIGHT.rotated(randf() * TAU) * randf_range(130.0, 320.0)
+			var p := anchor.global_position + off
+			return Vector2(
+				clampf(p.x, WORLD.position.x + 60, WORLD.position.x + WORLD.size.x - 60),
+				clampf(p.y, WORLD.position.y + 60, WORLD.position.y + WORLD.size.y - 60))
+	return _random_point()
+
+
 func _spawn_plant() -> void:
 	var p := PlantScript.new()
-	p.position = _random_point()
+	p.bounds = WORLD
+	p.position = _plant_point()
 	p.scale = Vector2(creature_scale, creature_scale)
+	p.despawned.connect(_spawn_plant)     # recycle: a fresh cell replaces each one
 	add_child(p)
 
 
@@ -178,8 +214,7 @@ func _on_player_ate(food: Node) -> void:
 		return                     # bonus drops, no respawn
 	if food.is_in_group("prey"):
 		_spawn_prey()
-	else:
-		_spawn_plant()
+	# Flowers leave their cell in place; cells are recycled when off-screen.
 
 
 func _on_player_died() -> void:
@@ -217,6 +252,47 @@ func _make_marine_snow() -> CPUParticles2D:
 	grad.set_color(0, Color(0.85, 0.95, 1.0, 0.0))
 	grad.set_color(1, Color(0.85, 0.95, 1.0, 0.0))
 	grad.add_point(0.3, Color(0.85, 0.95, 1.0, 0.30))
+	s.color_ramp = grad
+	return s
+
+
+# Bright pixel specks drifting in random directions, blended additively so they
+# glow against the dark deep. Each speck gets a random colour and twinkles.
+func _make_glow_specks() -> CPUParticles2D:
+	var s := CPUParticles2D.new()
+	s.texture = square_tex
+	s.z_as_relative = false
+	s.z_index = -80
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	s.material = mat
+	s.amount = 70
+	s.lifetime = 5.0
+	s.preprocess = 5.0
+	s.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	s.emission_rect_extents = Vector2(380, 240)
+	s.direction = Vector2(1, 0)
+	s.spread = 180.0
+	s.gravity = Vector2.ZERO
+	s.initial_velocity_min = 4.0
+	s.initial_velocity_max = 18.0
+	s.angular_velocity_min = -20.0
+	s.angular_velocity_max = 20.0
+	s.scale_amount_min = 1.0
+	s.scale_amount_max = 2.5
+	# Per-particle random colour: the artwork's bokeh palette — green, cyan,
+	# warm gold and a hot magenta accent — so spore-motes twinkle in mixed hues.
+	var init := Gradient.new()
+	init.set_color(0, Color(0.45, 1.0, 0.62))     # green
+	init.add_point(0.40, Color(0.5, 0.95, 1.0))   # cyan
+	init.add_point(0.72, Color(1.0, 0.84, 0.45))  # warm gold
+	init.set_color(1, Color(1.0, 0.32, 0.52))     # hot magenta
+	s.color_initial_ramp = init
+	# Fade in then out over each speck's life so they twinkle.
+	var grad := Gradient.new()
+	grad.set_color(0, Color(1, 1, 1, 0.0))
+	grad.set_color(1, Color(1, 1, 1, 0.0))
+	grad.add_point(0.5, Color(1, 1, 1, 0.9))
 	s.color_ramp = grad
 	return s
 

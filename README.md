@@ -16,6 +16,7 @@ Built in **Godot 4.7**.
 ## Controls
 
 - **Move:** WASD or Arrow keys
+- **Toggle fullscreen:** F11 or Alt+Enter
 - Eat by swimming into plants and critters. Critters flee when you get close.
 
 ## Files
@@ -26,7 +27,8 @@ Built in **Godot 4.7**.
 | `Main.tscn` / `Main.gd` | Builds the world, day/night cycle, camera, UI |
 | `Player.gd` | The glowing creature: movement, glow light, eating |
 | `Prey.gd` | Wandering alien critters that flee |
-| `Plant.gd` | Static alien plants |
+| `Plant.gd` | Large unique alien plant *cells* (irregular membrane, nucleus, mitochondria, dendrite tails); recycled when off-screen |
+| `Flower.gd` | The edible green flowers growing on each cell |
 
 ## Status: early prototype
 

@@ -34,3 +34,38 @@ static func chain(ci: CanvasItem, base: Vector2, dir: Vector2, segs: int, step: 
 		var sway: float = sin(t * 6.0 - i * 0.9) * wob * f
 		var p: Vector2 = base + dir * (i * step) + perp * sway
 		square(ci, p, maxf(size * (1.0 - f * 0.55), 1.0), color)
+
+
+# --- bloom ----------------------------------------------------------------
+# A soft additive radial-glow sprite, so any creature can bloom against the
+# near-black deep like the bioluminescent artwork. `glow_radius` is the visible
+# glow radius in world px; `color`'s alpha sets the intensity.
+static func glow_sprite(glow_radius: float, color: Color, z: int = -1) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = _glow_tex()
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	s.material = m
+	s.modulate = color
+	s.z_index = z
+	s.scale = Vector2.ONE * (glow_radius / 64.0)
+	return s
+
+
+# One shared 128px radial-falloff texture (white core -> transparent edge).
+static var _gtex: Texture2D
+static func _glow_tex() -> Texture2D:
+	if _gtex == null:
+		var grad := Gradient.new()
+		grad.set_color(0, Color(1, 1, 1, 1))
+		grad.set_color(1, Color(1, 1, 1, 0))
+		var gt := GradientTexture2D.new()
+		gt.gradient = grad
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.5, 0.5)
+		gt.fill_to = Vector2(1.0, 0.5)
+		gt.width = 128
+		gt.height = 128
+		_gtex = gt
+	return _gtex

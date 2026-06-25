@@ -1,0 +1,35 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1782343946
+DeepBackground.gd::GDScript::5539722821946416849::1782343946::0::1::::<>Node2D<><>0<>0<><>::
+Flower.gd::GDScript::5809974100486098216::1782217599::0::1::::<>Area2D<><>0<>0<><>::
+icon.svg::CompressedTexture2D::6775193682789480531::1782167970::1782168303::1::::<><><>0<>0<>4b54ae99480be3f741e2d5865c0873f7<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+Main.gd::GDScript::1368949941791373651::1782342884::0::1::::<>Node2D<><>0<>0<><>::
+Main.tscn::PackedScene::-1::1782167897::0::1::::<><><>0<>0<><>::res://Main.gd
+Meat.gd::GDScript::4540266617101263805::1782171540::0::1::::<>Area2D<><>0<>0<><>::
+PixelArt.gd::GDScript::472958677888994569::1782341703::0::1::::<>RefCounted<><>0<>0<><>::
+Plant.gd::GDScript::3037879879088601958::1782341721::0::1::::<>Node2D<><>0<>0<><>::
+Player.gd::GDScript::6033548759500664690::1782235227::0::1::::Player<>Node2D<><>0<>0<><>::
+Predator.gd::GDScript::1677837244046345479::1782342986::0::1::::<>Node2D<><>0<>0<><>::
+Prey.gd::GDScript::9146475154617326469::1782341730::0::1::::Prey<>Area2D<><>0<>0<><>::
+README.md::TextFile::-1::1782217750::0::1::::<><><>0<>0<><>::
+::res://Art/::1782342500
+Screenshot 2026-06-24 at 23.30.30.png::CompressedTexture2D::4744721022416415526::1782340236::1782342497::1::::<><><>0<>0<>5ea8aa3b758014f57c8f746bc05d45d5<>res://.godot/imported/Screenshot 2026-06-24 at 23.30.30.png-1867620d5540d19eb9ce3694153033e8.ctex::
+Screenshot 2026-06-24 at 23.38.59.png::CompressedTexture2D::1906354121375173348::1782340748::1782342500::1::::<><><>0<>0<>1b0e22ffa1ceb6caf850c40d3d83bdd1<>res://.godot/imported/Screenshot 2026-06-24 at 23.38.59.png-f28513cfbfa9ade979ecff933bb318ec.ctex::
+Screenshot 2026-06-24 at 23.39.07.png::CompressedTexture2D::9166518456617514871::1782340753::1782342497::1::::<><><>0<>0<>57055fe14dc6efb82782d6f55952ccd7<>res://.godot/imported/Screenshot 2026-06-24 at 23.39.07.png-c22034171cccfad71d88df527c89ac4f.ctex::
+Screenshot 2026-06-24 at 23.40.22.png::CompressedTexture2D::9167351548797682178::1782340828::1782342499::1::::<><><>0<>0<>a64f82ca90494a00036f64b40e5d1d3a<>res://.godot/imported/Screenshot 2026-06-24 at 23.40.22.png-77c00909313b1b4943407c36393ae947.ctex::
+Screenshot 2026-06-24 at 23.40.37.png::CompressedTexture2D::7311610912008630882::1782340843::1782342499::1::::<><><>0<>0<>89786926c2751d07389a6aae859a6577<>res://.godot/imported/Screenshot 2026-06-24 at 23.40.37.png-e8011dc5cadd06fdffabd452cbd6ea25.ctex::
+::res://backgrounds/::1782343741
+bg1.png::CompressedTexture2D::4952411319354136092::1782343600::1782344019::1::::<><><>0<>0<>9ec043d845d9343b0c4ba3bea84a9863<>res://.godot/imported/bg1.png-571295483c11b236878b48b27dae5312.ctex::
+bg2.png::CompressedTexture2D::2536847041705177210::1782343642::1782344019::1::::<><><>0<>0<>a233515511667b0479abf864797c99f0<>res://.godot/imported/bg2.png-e6756bf78f7b3b9095ef37f5741887bf.ctex::
+bg3.png::CompressedTexture2D::8544147656928095413::1782343741::1782344019::1::::<><><>0<>0<>80ffbd093a5e31468b6ce0433ae69766<>res://.godot/imported/bg3.png-a07edbdf6c2316e9c216bc2733b9b838.ctex::
+::res://moodboard/::1782342502
+moodboard1.jpg::CompressedTexture2D::2327255985964462270::1782337804::1782342499::1::::<><><>0<>0<>ce3e5c9ea9362432f8c18531d581ef85<>res://.godot/imported/moodboard1.jpg-c337fc91100c43d815b2393516f0669e.ctex::
+moodboard2.webp::CompressedTexture2D::2685002374698071980::1782337845::1782342499::1::::<><><>0<>0<>2384f9a98103427bffaf06c2def127c3<>res://.godot/imported/moodboard2.webp-765e73c6fcf4485303d491acb0b0f9e6.ctex::
+moodboard3.jpeg::CompressedTexture2D::5106749434683757239::1782337886::1782342499::1::::<><><>0<>0<>405a500f8dc92ef5193c708dc72b57a7<>res://.godot/imported/moodboard3.jpeg-bd43f6f11acd9c858a00f57f0aa9f9ec.ctex::
+moodboard4.jpeg::CompressedTexture2D::5164703394006061751::1782338173::1782342499::1::::<><><>0<>0<>88dc6825965cb255858672e7975a1d05<>res://.godot/imported/moodboard4.jpeg-1d724e70188874d13bb102d661269e06.ctex::
+moodboard5.webp::CompressedTexture2D::1524139905171182067::1782338187::1782342499::1::::<><><>0<>0<>54172e07ea9c01d3c494b6943e0fff94<>res://.godot/imported/moodboard5.webp-498441ac7f650f1b833ab9056104bf87.ctex::
+moodboard6.jpg::CompressedTexture2D::6135509690850670124::1782338158::1782342500::1::::<><><>0<>0<>0e7653e405617e599c3fda11a2101328<>res://.godot/imported/moodboard6.jpg-666694fb554478355b6699a821888286.ctex::
+moodboard7.jpeg::CompressedTexture2D::3313511488123926545::1782338250::1782342501::1::::<><><>0<>0<>f73f44b387128b490ea9d9705754e076<>res://.godot/imported/moodboard7.jpeg-ee0cdca2cee6c45aa42c5e489a057d3b.ctex::
+moodboard8.jpeg::CompressedTexture2D::3452717204991409105::1782338251::1782342501::1::::<><><>0<>0<>a44f94866c3328ca1b1dc066edf833e8<>res://.godot/imported/moodboard8.jpeg-de9ad62b09d3f349ebd8fdd12d759836.ctex::
+moodboard9.jpeg::CompressedTexture2D::4778370959106306309::1782338253::1782342501::1::::<><><>0<>0<>126a8d4a55dab5be789f931130912cdc<>res://.godot/imported/moodboard9.jpeg-0ddb9fb50e04d28dbadf38e41fce7252.ctex::
+moodboard10.jpeg::CompressedTexture2D::8428685060289616954::1782338255::1782342502::1::::<><><>0<>0<>ae09c22465e9333e7760252a744a5615<>res://.godot/imported/moodboard10.jpeg-4a87f26f4f09f042b786178b9289380b.ctex::
